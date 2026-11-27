@@ -30,7 +30,7 @@
   <artifactId>extension-tweak</artifactId>
   <packaging>xar</packaging>
   <name>Extension Tweak</name>
-  <version>1.7.2</version>
+  <version>1.7.3-SNAPSHOT</version>
   <description>Provide various tools to manipulate extensions (usually in a not very clean way)</description>
   <properties>
     <xwiki.release.jira.skip>false</xwiki.release.jira.skip>
@@ -71,6 +71,6 @@
     <connection>scm:git:git://github.com/xwiki-contrib/extension-tweak.git</connection>
     <developerConnection>scm:git:git@github.com:xwiki-contrib/extension-tweak.git</developerConnection>
     <url>https://github.com/xwiki-contrib/extension-tweak</url>
-    <tag>extension-tweak-1.7.2</tag>
+    <tag>HEAD</tag>
   </scm>
 </project>
