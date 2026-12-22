@@ -56,16 +56,6 @@ As a page manipulating installed extensions, it could be dangerous.
 #if (!$namespace)
   #set($namespace = "wiki:$wiki")
 #end
-#if("$!request.configDocName" != '')
-  ## Request for creating a new instance. We don't actually create a new instance here, we just redirect to the edit mode.
-  #set($targetConfigName = "${request.configSpaceName}.${request.configDocName}")
-  #if(!$xwiki.exists($targetConfigName) &amp;&amp; $xwiki.hasAccessLevel('edit', $xcontext.user, $targetConfigName))
-    ## Compute the default edit mode to ensure backward compatibility with documents still using the deprecated inline action.
-    $response.sendRedirect($xwiki.getURL($targetConfigName, 'edit', "template=Admin.ExtensionTweak.Installed.EMInstallConfigTemplate&amp;parent=$doc&amp;title=$!escapetool.url($request.configDocName)"))
-    ## Stop processing, since we already sent a redirect.
-    #stop
-  #end
-#end
 {{/velocity}}
 
 = Make sure an extension and all its dependencies are installed on wikis and not on root namespace =
@@ -290,34 +280,5 @@ As a page manipulating installed extensions, it could be dangerous.
   &lt;/form&gt;
 {{/html}}
 
-{{/velocity}}
-
-= Configuration for silent extension installation =
-
-{{velocity}}
-#if("$!targetConfigName" != '' &amp;&amp; $xwiki.exists($targetConfigName))
-  {{warning}}The target document already exists. Please choose a different name, or [[view the existing document&gt;&gt;$targetConfigName]]{{/warning}}
-#elseif("$!targetConfigName" != '')
-  {{warning}}You don't have permission to create that document{{/warning}}
-#end
-
-{{html}}
-&lt;form action="" id="newconfigdoc" method="post"&gt;
-  &lt;div&gt;
-    &lt;input type="hidden" name="form_token" value="$!{services.csrf.getToken()}" /&gt;
-    &lt;label for="configSpaceName"&gt;Space: &lt;/label&gt;&lt;input type="text" id="configSpaceName" name="configSpaceName" value="Admin" size="8"/&gt;
-    &lt;label for="configDocName"&gt;Document: &lt;/label&gt;&lt;input type="text" id="configDocName" name="configDocName" placeholder="Document name"/&gt;         
-    &lt;span class="buttonwrapper"&gt;&lt;input type="submit" value="Create a new configuration" class="button"/&gt;&lt;/span&gt;
-  &lt;/div&gt;
-&lt;/form&gt;
-{{/html}}
-
-
-**Existing configurations**
-
-#set($sql = ", BaseObject as obj where obj.name=doc.fullName and obj.className=? and obj.name&lt;&gt;?")
-#foreach ($item in $services.query.hql($sql).bindValues(['Admin.ExtensionTweak.Installed.EMInstallConfigClass', 'Admin.ExtensionTweak.Installed.EMInstallConfigTemplate']).execute())
-  * [[$item]]
-#end
 {{/velocity}}</content>
 </xwikidoc>
